@@ -1,0 +1,24 @@
+<Project>
+  <!-- Shared by all programs. -->
+  <PropertyGroup>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <Version>0.4.1</Version>
+    <Company>Roentgen Labs</Company>
+    <Product>Roentgen Labs Plan Research</Product>
+    <Copyright>Copyright (c) 2026 Roentgen Labs. MIT licence.</Copyright>
+    <!-- No folder names of the building PC in the programs. -->
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)..=/plan-research</PathMap>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Core\**\*.cs" LinkBase="Core" />
+    <Compile Include="$(MSBuildThisFileDirectory)Samples\**\*.cs" LinkBase="Samples" />
+  </ItemGroup>
+</Project>

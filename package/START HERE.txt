@@ -1,0 +1,110 @@
+PLAN RESEARCH 0.4.1 - FOR ECLIPSE 16.1
+================================================================================
+
+Compares treatment plans for a study: two or three plans for each patient, for
+one patient or for many. Not a medical device. For research only, never for a
+decision about the treatment of a patient.
+
+This version has not yet run in a real Eclipse. Do the test below first.
+
+
+LOOK AT IT NOW, WITHOUT ECLIPSE
+--------------------------------------------------------------------------------
+Right-click the ZIP file, Properties, tick "Unblock", OK. Then unpack it.
+Start "2 At your desk\PlanResearch.Study.exe" and press "Open the example".
+It shows made-up patients with a few faults that are there on purpose.
+
+
+THE THREE PROGRAMS
+--------------------------------------------------------------------------------
+PlanResearch.Study.exe       At your desk. The question, the fairness check, the
+                             results, and all files for the paper.
+PlanResearch.Collector.exe   On a PC with Eclipse; the Eclipse window need not be
+                             open. Opens one or many patients by their ID and
+                             shows or compares their plans. Also reads the plans
+                             of many patients into one coded study file.
+PlanResearch.esapi.dll       A script inside Eclipse. Compares the open plan
+                             with another plan of the patient. Saves nothing.
+
+
+OPEN PATIENTS WITHOUT THE ECLIPSE WINDOW
+--------------------------------------------------------------------------------
+Start PlanResearch.Collector.exe on a PC where Eclipse is installed and where
+your Windows user may use it. On the page "Open patients" type one ID, or paste
+many, and press "Load courses and plans". All plans appear in one tree. Tick the
+plans and check the group of each one (IMRT, 3D-CRT, VMAT, or Group A, B, C).
+Up to three groups can be compared, with one plan of a patient in each group.
+"Compare the ticked plans" reads them all and shows the values, the curves, the
+fairness check and each patient.
+"My own values" takes any value of any structure, one in each line, for example
+Heart V30Gy[%], PTV D95%[Gy], Cord D0.1cc[Gy], Lung_L V500cGy[cc], MU/Gy. After
+a comparison press "Use these values"; the plans need not be read again.
+"Save as PDF" writes a report. In it the
+patients are P001, P002 and so on; which patient is which stands on the screen.
+Structures that the program does not know keep the names of your hospital, so
+treat this PDF as a document of the hospital.
+"Use them for a study" takes the same plans into the study below.
+Nothing in Eclipse is changed. Only the PDF is saved, and only when you ask.
+
+
+A STUDY, STEP BY STEP
+--------------------------------------------------------------------------------
+1  Study: "New study". Write the question, the endpoints (the first line is the
+   primary one) and the smallest difference that matters. Save.
+2  Collector, "1 Study": "Open a study file". Fill in the ethics approval, choose where the
+   key file goes, paste the patient IDs, choose the plans, match the structure
+   names, collect.
+3  Study: open the file. Fix the question. Only then the results open.
+4  Read "Is it fair?" before the results.
+5  "For the paper": pictures, Word, Excel, CSV, and a draft of the methods text.
+
+
+RIGHTS AND LIMITS
+--------------------------------------------------------------------------------
+MIT licence, see LICENSE.txt. No warranty. An independent project, not connected
+with, checked or approved by Varian. Eclipse, ARIA and Varian are trademarks of
+their owner. No file of Varian is in this package. To run scripts you need your
+own Eclipse with the licences that Varian asks for, and the approval of your
+hospital.
+
+
+PATIENT AND HOSPITAL DATA
+--------------------------------------------------------------------------------
+You can show this part to your data protection officer or your IT department.
+
+Read         Only the patients whose IDs you paste, with your own Eclipse login.
+             Nothing in Eclipse is changed.
+Study file   Codes (P001) in random order, doses, volumes, technique, dose
+             algorithm. No names, IDs, dates, users, machine names, and no names
+             of plans or courses. Structures have the names you choose.
+             What you type yourself (title, ethics, machine) is in it as well.
+             It is coded, not anonymous: a rare case could still be recognised.
+             For real patients, your ethics approval decides who may have it.
+Key file     Says which patient is behind a code, and which planner behind U1.
+             It must stay inside the hospital, in another folder.
+Names file   structure-names.json, beside the Collector: your answers about
+             structure names. It may hold names that your hospital uses.
+Sent         Nothing. No program has code for the internet or for e-mail.
+
+
+TEST IN YOUR HOSPITAL
+--------------------------------------------------------------------------------
+Copy the folder "1 On the PC with Eclipse" to a PC with Eclipse. Do NOT copy any
+file whose name begins with "VMS." into it.
+
+a) Script. Open a phantom or a test patient with two plans. Tools > Scripts,
+   choose the folder, run PlanResearch.esapi.dll. Choose the other plan. Compare
+   with Eclipse: D95% of the target, one mean dose, one maximum dose, one volume
+   above a dose, and the MU. They should agree within 0.1 Gy or 0.1 %.
+b) Collector. Close Eclipse, start the Collector and open the same patient by its
+   ID. The values must be the same as in the script. If the program does not
+   start or finds no patient, report the text of its message, without any ID,
+   at https://github.com/Roentgen-Labs/plan-research/issues
+c) Collect two or three patients. At the end a text "Test report"
+   shows, only on the screen. It holds only fixed sentences with yes or NO.
+   Send only the sentences that say NO. They hold nothing about a patient or
+   about your hospital. Send no picture of the window, and no study file.
+d) If Eclipse says that a script or program is not approved, your clinic asks
+   for script approval. The person who manages it can approve it.
+e) Before you use it for a paper: work out one small study in Excel by hand and
+   compare.

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Common.props" />
+  <Import Project="..\Windows.props" />
+  <Import Project="..\Eclipse.props" />
+  <PropertyGroup><AssemblyName>PlanResearch.esapi</AssemblyName><RootNamespace>PlanResearch.Plugin</RootNamespace></PropertyGroup>
+  <ItemGroup><Compile Include="*.cs" /></ItemGroup>
+</Project>

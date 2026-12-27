@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The study: question, fairness, statistics, pictures, export. It does not know Eclipse. -->
+  <Import Project="..\Common.props" />
+  <Import Project="..\Windows.props" />
+  <PropertyGroup><AssemblyName>PlanResearch.Study</AssemblyName><RootNamespace>PlanResearch.Study</RootNamespace><OutputType>WinExe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="*.cs" /></ItemGroup>
+</Project>

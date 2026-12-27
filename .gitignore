@@ -1,0 +1,20 @@
+# Built files
+bin/
+obj/
+TestResults/
+/deploy/
+
+# Files of Varian must never get into this repository
+VMS.*.dll
+VMS.*.xml
+
+# Editors and tools
+.vs/
+.vscode/
+.idea/
+.claude/
+*.user
+
+# Studies and keys of a clinic must never get into this repository
+*.study.json
+*.key.json

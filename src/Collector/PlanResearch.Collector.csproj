@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Copies the chosen plans of many patients into a coded study file. Runs on a computer with Eclipse and only reads. -->
+  <Import Project="..\Common.props" />
+  <Import Project="..\Windows.props" />
+  <Import Project="..\Eclipse.props" />
+  <PropertyGroup><AssemblyName>PlanResearch.Collector</AssemblyName><RootNamespace>PlanResearch.Collector</RootNamespace><OutputType>WinExe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="*.cs" /><Reference Include="System.Windows.Forms" /></ItemGroup>
+</Project>

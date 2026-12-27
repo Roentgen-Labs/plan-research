@@ -1,0 +1,16 @@
+<Project>
+  <!-- For the programs that talk to Eclipse. The Varian files are needed to build them, but they are never copied, stored or handed out. -->
+  <PropertyGroup>
+    <EsapiVersion Condition="'$(EsapiVersion)' == ''">16.1</EsapiVersion>
+    <EsapiDir Condition="'$(EsapiDir)' == ''">C:\Program Files (x86)\Varian\RTM\$(EsapiVersion)\esapi\API</EsapiDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Esapi\**\*.cs" LinkBase="Esapi" />
+    <Compile Include="$(MSBuildThisFileDirectory)EclipseUi\**\*.cs" LinkBase="EclipseUi" />
+    <Reference Include="VMS.TPS.Common.Model.API"><HintPath>$(EsapiDir)\VMS.TPS.Common.Model.API.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VMS.TPS.Common.Model.Types"><HintPath>$(EsapiDir)\VMS.TPS.Common.Model.Types.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="FindEsapi" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(EsapiDir)\VMS.TPS.Common.Model.API.dll')" Text="The Eclipse scripting files were not found in $(EsapiDir). Give their folder with -p:EsapiDir=&quot;...&quot;." />
+  </Target>
+</Project>
