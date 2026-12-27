@@ -54,6 +54,8 @@ target coverage, another algorithm or dose grid, a changed structure, missing pl
 
 Download the ZIP from [Releases](https://github.com/Roentgen-Labs/plan-research/releases), unpack it, and read `START HERE.txt`.
 
+**User manual:** [read it here](docs/MANUAL.md) or [download the PDF](https://github.com/Roentgen-Labs/plan-research/releases/download/v0.4.1/PlanResearch-Manual.pdf). It explains every page, all values you can type, how to read the results, and what to do about messages.
+
 | Program | Where | What |
 |---|---|---|
 | `PlanResearch.Study.exe` | Any Windows PC | The question, the fairness check, results, files for the paper. **"Open the example" works without Eclipse** |
